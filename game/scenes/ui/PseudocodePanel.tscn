@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b5l050stkv4v2"]
 
-[ext_resource type="Script" uid="uid://cp3x2fsc2ohni" path="res://scripts/ui/PseudocodePanel.gd" id="1_s4lqp"]
+[ext_resource type="Script" uid="uid://cp3x2fsc2ohni" path="res://scripts/ui-ux/PseudocodePanel.gd" id="1_s4lqp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kqfgo"]
 bg_color = Color(0, 0, 0, 0.49803922)

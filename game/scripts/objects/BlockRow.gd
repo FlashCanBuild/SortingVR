@@ -3,6 +3,9 @@
 class_name BlockRow
 extends Node3D
 
+##
+signal block_spawned(block: SortBlock, delay: float)
+
 ## Spacing between two Slots.
 const SPACING_FACTOR := 1.6
 
@@ -58,6 +61,7 @@ func setup(values: Array) -> void:
 		active[i].place(block)
 		blocks.append(block)
 		block.rise(RISE_DURATION, i * RISE_STAGGER)
+		block_spawned.emit(block, i * RISE_STAGGER)
 
 ## Proper getter for the slot at an index.  [br]
 ## @param slot_index 	Index of the slot	[br]

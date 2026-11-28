@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ckxx8x0g4dbb3"]
 
 [ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_158do"]
-[ext_resource type="Script" uid="uid://pyxdhd03rt28" path="res://scripts/ui/FloatingPanel.gd" id="2_vd4ox"]
+[ext_resource type="Script" uid="uid://pyxdhd03rt28" path="res://scripts/ui-ux/FloatingPanel.gd" id="2_vd4ox"]
 [ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="3_vd4ox"]
 [ext_resource type="Material" uid="uid://w46g1b0orhh1" path="res://assets/materials/floating_panel_handle.tres" id="4_t016g"]
 

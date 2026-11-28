@@ -19,7 +19,8 @@ extends Node3D
 @export var false_button: CompareButton
 ## 
 @export var snap_preview: SnapPreview
-
+##
+@export var audio: SortingAudio
 
 ## Whether loop variables' sliders (like i and j) will automatically move upon 
 ## increment, decrement, and definition
@@ -102,6 +103,9 @@ func _ready() -> void:
 	_stats.previous_requested.connect(_on_previous_requested)
 	_stats.next_requested.connect(_on_next_requested)
 	_stats.menu_requested.connect(_on_menu_requested)
+	referee.action_accepted.connect(_on_action_accepted)
+	block_row.block_spawned.connect(_on_block_spawned)
+	audio.hook_buttons(_stats)
 	# Finally, if start on ready
 	if start_on_ready:
 		randomize_run(array_size)
@@ -145,6 +149,7 @@ func _rebuild_blocks() -> void:
 	_setting_up = false
 	for block in block_row.blocks:
 		block.dropped.connect(_on_block_dropped)
+		block.grabbed.connect(_on_block_grabbed)
 
 ## Signal handler for slots when a block is placed onto them.[br]
 ## @param slot		slot the block was placed on[br]
@@ -158,11 +163,12 @@ func _on_block_placed(slot: Slot, block: SortBlock) -> void:
 	var from: Slot = _origin.get(block)
 	if from == null or from == slot:
 		_origin[block] = slot
+		audio.play_block(audio.block_place, block.value, slot.global_position)
 		return
 	if referee.submit(MoveAction.new(from.index, slot.index)):
 		_origin[block] = slot
+		audio.play_block(audio.block_place, block.value, slot.global_position)
 	else:
-		# the block was placed in the incorrect place, return it.
 		call_deferred("_return_block", block, slot, from, _generation)
 
 ## Return a block from an incorrect slot to its former slot[br]
@@ -179,6 +185,7 @@ func _return_block(block: SortBlock, wrong_slot: Slot, home: Slot, generation: i
 	if home.is_empty():
 		home.place(block)
 	_busy = false
+	audio.play_block(audio.block_return, block.value, home.global_position)
 	
 ## Trigger a [CompareAction] with a given type depending on the button that is 
 ## pressed[br]
@@ -187,17 +194,20 @@ func _return_block(block: SortBlock, wrong_slot: Slot, home: Slot, generation: i
 func _on_compare_pressed(_button, answer: bool) -> void:
 	if _state != State.RUNNING:
 		return
+	var source: Node3D = true_button if answer else false_button
 	var now := Time.get_ticks_msec() / 1000.0
 	if now - _last_compare_time < compare_cooldown_sec:
+		audio.play_3d(audio.button_denied, source.global_position)
 		return
 	_last_compare_time = now
+	audio.play_3d(audio.button_press, source.global_position)
 	referee.submit(CompareAction.new(answer))
 
 ## Trigger a teleport back to the block's home depending on where the block 
 ## drops[br]
 ## @param block	the block that was dropped
 func _on_block_dropped(block: Node3D) -> void:
-	print("f", Engine.get_process_frames(), " dropped signal block ", (block as SortBlock).value)
+	# print("f", Engine.get_process_frames(), " dropped signal block ", (block as SortBlock).value)
 	var generation := _generation
 	await get_tree().process_frame
 	if generation != _generation or not is_instance_valid(block) or _holder_of(block) != null or (block as SortBlock).is_picked_up():
@@ -211,6 +221,7 @@ func _on_block_dropped(block: Node3D) -> void:
 		_busy = true
 		home.place(block as SortBlock)
 		_busy = false
+		audio.play_block(audio.block_return, (block as SortBlock).value, home.global_position)
 
 ## Get the slot that holds this block[br]
 ## @param block 	block to search for
@@ -227,7 +238,7 @@ func _holder_of(block: Node3D) -> Slot:
 ## @param _narrated		unused variable for any steps that aren't 
 func _on_step_advanced(waiting_for: Step, narrated: Array) -> void:
 	_apply_narrated(narrated)
-	print("waiting on pseudocode line ", waiting_for.line)
+	# print("waiting on pseudocode line ", waiting_for.line)
 	if _pseudocode:
 		_pseudocode.point_at(waiting_for.line)
 	if debug_autoplay_non_moves and not (waiting_for is MoveStep or waiting_for is CompareStep):
@@ -260,7 +271,8 @@ func _correct_action(step: Step) -> PlayerAction:
 ## @param mistakes		number of mistakes that we've made so far[br]
 ## @param _expected		the step that was expected for the player to make
 func _on_mistake_made(mistakes: int, _expected: Step) -> void:
-	print("mistake #", mistakes)
+	audio.play_2d(audio.mistake)
+	# print("mistake #", mistakes)
 
 ## Events to trigger upon a change in statistics[br]
 ## @param progress		the number of player-done steps meaning[br]
@@ -268,33 +280,39 @@ func _on_mistake_made(mistakes: int, _expected: Step) -> void:
 ## @param comparisons	the amount of comparisons made[br] 
 ## @param mistakes		the number of mistakes made
 func _on_stats_changed(progress: int, total: int, comparisons: int, mistakes: int) -> void:
-	print("progress ", progress, "/", total, " | comparisons ", comparisons, " | mistakes ", mistakes)
+	# print("progress ", progress, "/", total, " | comparisons ", comparisons, " | mistakes ", mistakes)
 	if _stats:
 		_stats.show_stats(progress, total, comparisons, mistakes)
 
 ## Events to trigger upon a restart (defer call to rebuild blocks)
 func _on_restarted() -> void:
-	print("restarted")
+	# print("restarted")
+	audio.play_2d(audio.restart)
 	slider_rack.reset_all()
 	call_deferred("_rebuild_blocks")
 
 ## Events to trigger upon a finish[br]
 ## @param _narrated		the remaining steps to auto-complete
 func _on_finished(narrated: Array) -> void:
-	print("finished")
-	_apply_narrated(narrated)
-	if _pseudocode:
-		_pseudocode.point_at(-1)
+	var ordered: Array[Slot] = []
+	for i in _values.size():
+		ordered.append(block_row.slot_for_index(i))
+	audio.play_finale(ordered)
 		
 func _apply_narrated(narrated: Array) -> void:
+	var moved := false
 	for step in narrated:
 		var set_step := step as SetStep
 		if set_step != null:
 			slider_rack.apply(set_step.variable, set_step.value)
+			moved = true
+	if moved:
+		audio.play_2d(audio.loop_tick)
 
 func _on_slider_released(slider: IndexSlider, index: int) -> void:
 	if referee.submit(SetAction.new(slider.variable.name, index)):
 		slider.commit(index)
+		audio.play_3d(audio.slider_snap, slider.global_position)
 	else:
 		slider.revert()
 		
@@ -341,3 +359,18 @@ func _on_menu_requested() -> void:
 	if _state != State.RUNNING:
 		return
 	_enter_idle()
+
+func _on_action_accepted(_step: Step) -> void:
+	audio.play_2d(audio.correct)
+
+func _on_block_grabbed(pickable, _by) -> void:
+	var block := pickable as SortBlock
+	if block != null:
+		audio.play_block(audio.block_grab, block.value, block.global_position)
+
+func _on_block_spawned(block: SortBlock, delay: float) -> void:
+	var generation := _generation
+	await get_tree().create_timer(delay).timeout
+	if generation != _generation or not is_instance_valid(block):
+		return
+	audio.play_block(audio.block_spawn, block.value, block.global_position)

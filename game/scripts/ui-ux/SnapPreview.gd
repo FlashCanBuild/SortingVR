@@ -47,7 +47,7 @@ func _debug_report(block: SortBlock, slot: Slot) -> void:
 func _process(_delta: float) -> void:
 	var block := _held_block()
 	var slot := nearest_slot_for(block)
-	_debug_report(block, slot)
+	# _debug_report(block, slot)
 	if block == null or slot == null:
 		_ghost.visible = false
 		return

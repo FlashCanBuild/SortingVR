@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bt10yqyunasuv"]
 
-[ext_resource type="Script" uid="uid://cj0fuakguo23k" path="res://scripts/ui/StatsPanel.gd" id="1_pc8i4"]
+[ext_resource type="Script" uid="uid://cj0fuakguo23k" path="res://scripts/ui-ux/StatsPanel.gd" id="1_pc8i4"]
 [ext_resource type="FontFile" uid="uid://dcex7he1qbkxm" path="res://assets/fonts/Orbitron/Orbitron-Black.ttf" id="2_u3lpm"]
 [ext_resource type="FontFile" uid="uid://befcpj02nnhag" path="res://assets/fonts/Orbitron/Orbitron-Bold.ttf" id="3_lyrpg"]
 [ext_resource type="FontFile" uid="uid://d0qldj01a8bqj" path="res://assets/fonts/Orbitron/Orbitron-SemiBold.ttf" id="4_u3lpm"]

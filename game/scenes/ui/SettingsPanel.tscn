@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bqxd716afxdhx"]
 
 [ext_resource type="FontFile" uid="uid://dcex7he1qbkxm" path="res://assets/fonts/Orbitron/Orbitron-Black.ttf" id="1_cjf3c"]
-[ext_resource type="Script" uid="uid://bg8udoeko1eb4" path="res://scripts/ui/SettingsPanel.gd" id="1_idotu"]
+[ext_resource type="Script" uid="uid://bg8udoeko1eb4" path="res://scripts/ui-ux/SettingsPanel.gd" id="1_idotu"]
 [ext_resource type="FontFile" uid="uid://befcpj02nnhag" path="res://assets/fonts/Orbitron/Orbitron-Bold.ttf" id="2_idotu"]
 
 [sub_resource type="Theme" id="Theme_g28q7"]

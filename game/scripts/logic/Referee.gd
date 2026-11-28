@@ -18,6 +18,8 @@ signal restarted
 ## The player has finished the algorithm, with a certain number of automated 
 ## steps.
 signal finished(narrated: Array)
+##
+signal action_accepted(step: Step)
 
 ## Maximum mistakes the player can make before we restart the algorithm
 const MAX_MISTAKES := 3
@@ -110,6 +112,7 @@ func _on_correct(step: Step) -> void:
 	if compare_step != null and compare_step.counts_as_comparison:
 		_comparisons += 1
 	_index += 1
+	action_accepted.emit(step)
 	_advance()
 
 ## Advance to the next player-required step
