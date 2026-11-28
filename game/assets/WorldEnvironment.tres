@@ -1,0 +1,28 @@
+[gd_resource type="Environment" format=3 uid="uid://cqlmojior21t1"]
+
+[ext_resource type="Texture2D" uid="uid://cy4sb23h3by05" path="res://assets/textures/AdobeStock_270075274.jpeg" id="1_t8m50"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_xcvtr"]
+panorama = ExtResource("1_t8m50")
+
+[sub_resource type="Sky" id="Sky_v1loy"]
+sky_material = SubResource("PanoramaSkyMaterial_xcvtr")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_v1loy")
+ambient_light_source = 3
+ambient_light_color = Color(1, 0, 1, 0.21568628)
+ambient_light_sky_contribution = 0.99
+ambient_light_energy = 2.0
+reflected_light_source = 2
+tonemap_mode = 2
+glow_enabled = true
+glow_levels/1 = 5.0
+glow_levels/2 = 4.0
+glow_levels/3 = 2.5
+glow_levels/4 = 1.25
+glow_levels/5 = 1.0
+glow_levels/6 = 0.75
+glow_levels/7 = 2.0
+glow_intensity = 0.8

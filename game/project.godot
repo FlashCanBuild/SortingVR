@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="SortingVR"
-run/main_scene="uid://rn0g6jlhdhxq"
+run/main_scene="uid://do04mnqmxqcir"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -40,6 +40,12 @@ enabled=PackedStringArray("res://addons/godot-xr-tools/plugin.cfg")
 [global_group]
 
 SortBlock=""
+
+[importer_defaults]
+
+animation_library={
+&"import_script/path": "uid://c6j3pre5hrfss"
+}
 
 [layer_names]
 

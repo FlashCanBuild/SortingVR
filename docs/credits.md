@@ -6,3 +6,4 @@ https://docs.godotengine.org/en/latest/tutorials/xr/index.html - Godot Documenta
 ## Assets
 https://wahooney.itch.io/texture-grid-generator - Test Grid Generator by Wahooney 2017
 https://kenney-assets.itch.io/space-station-kit - Space Station Kit by Kenney Game Assets - CC0 1.0 Universal License
+https://stock.adobe.com/images/space-background-with-nebula-and-stars-environment-360-hdri-map-equirectangular-projection-spherical-panorama/270075274 - Space Panorama Image by Peter Jurik via Adobe Stock Educational License

@@ -23,8 +23,8 @@ start_button = NodePath("MarginContainer/Rows/SelectRow/Start")
 previous_button = NodePath("MarginContainer/Rows/SelectRow/Previous")
 next_button = NodePath("MarginContainer/Rows/SelectRow/Next")
 menu_button = NodePath("MarginContainer/Rows/ButtonRow/Menu")
-idle_controls = [NodePath("MarginContainer/Rows/SelectRow"), NodePath("MarginContainer/Rows/HSeparator4"), NodePath("MarginContainer/Rows/HSeparator3")]
-running_controls = [NodePath("MarginContainer/Rows/ProgressBar"), NodePath("MarginContainer/Rows/ComparisonsRow"), NodePath("MarginContainer/Rows/MistakesRow"), NodePath("MarginContainer/Rows/ButtonRow")]
+idle_controls = [NodePath("MarginContainer/Rows/SelectRow"), NodePath("MarginContainer/Rows/HSeparator4"), NodePath("MarginContainer/Rows/HSeparator3"), NodePath("MarginContainer/Rows/Description"), NodePath("MarginContainer/Rows/ComplexityBox")]
+running_controls = [NodePath("MarginContainer/Rows/ProgressBar"), NodePath("MarginContainer/Rows/ComparisonsRow"), NodePath("MarginContainer/Rows/MistakesRow"), NodePath("MarginContainer/Rows/ButtonRow"), NodePath("MarginContainer/Rows/HSeparator2")]
 sort_name_label = NodePath("MarginContainer/Rows/SortName")
 progress_bar = NodePath("MarginContainer/Rows/ProgressBar")
 comparisons_label = NodePath("MarginContainer/Rows/ComparisonsRow/Value")
@@ -88,11 +88,9 @@ theme_override_font_sizes/font_size = 48
 text = "->"
 
 [node name="HSeparator3" type="HSeparator" parent="MarginContainer/Rows" unique_id=1156459681]
-visible = false
 layout_mode = 2
 
 [node name="ProgressBar" type="ProgressBar" parent="MarginContainer/Rows" unique_id=876329688]
-visible = false
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_vertical = 4
@@ -103,7 +101,6 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_kqfgo")
 value = 50.0
 
 [node name="ComparisonsRow" type="HBoxContainer" parent="MarginContainer/Rows" unique_id=68489031]
-visible = false
 layout_mode = 2
 
 [node name="Label" type="Label" parent="MarginContainer/Rows/ComparisonsRow" unique_id=2014354068]
@@ -123,7 +120,6 @@ theme_override_font_sizes/font_size = 48
 text = "0"
 
 [node name="MistakesRow" type="HBoxContainer" parent="MarginContainer/Rows" unique_id=1782881846]
-visible = false
 layout_mode = 2
 
 [node name="Label" type="Label" parent="MarginContainer/Rows/MistakesRow" unique_id=462217985]
@@ -146,7 +142,6 @@ text = "0/3"
 layout_mode = 2
 
 [node name="ButtonRow" type="HBoxContainer" parent="MarginContainer/Rows" unique_id=1603008178]
-visible = false
 layout_mode = 2
 
 [node name="Randomize" type="Button" parent="MarginContainer/Rows/ButtonRow" unique_id=1697317143]
