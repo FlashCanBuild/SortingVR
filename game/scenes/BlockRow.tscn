@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://nhpadiotllvp" path="res://scripts/objects/BlockRow.gd" id="1_sdlgj"]
 [ext_resource type="PackedScene" uid="uid://bocmrh145jrsa" path="res://scenes/Slot.tscn" id="2_0obv0"]
 [ext_resource type="PackedScene" uid="uid://bwis1ourdwnih" path="res://scenes/SortBlock.tscn" id="2_uvjos"]
+[ext_resource type="FontFile" uid="uid://cj7fqw17q3oky" path="res://assets/fonts/Orbitron/Orbitron-VariableFont_wght.ttf" id="4_0obv0"]
 
 [node name="BlockRow" type="Node3D" unique_id=1777947557 node_paths=PackedStringArray("slots", "temp_slot")]
 script = ExtResource("1_sdlgj")
@@ -30,3 +31,33 @@ index = 3
 [node name="Slot4" parent="." unique_id=333287905 instance=ExtResource("2_0obv0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.088, 0, 0)
 index = 4
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1276002832]
+transform = Transform3D(0.25, 0, 0, 0, -1.0927847e-08, 1, 0, -0.25, -4.371139e-08, 0, 0.002, 0.125)
+text = "TEMP"
+font = ExtResource("4_0obv0")
+
+[node name="Label3D2" type="Label3D" parent="." unique_id=2007119325]
+transform = Transform3D(0.25, 0, 0, 0, -1.0927847e-08, 1, 0, -0.25, -4.371139e-08, 0.21875, 0.002, 0.125)
+text = "0"
+font = ExtResource("4_0obv0")
+
+[node name="Label3D3" type="Label3D" parent="." unique_id=512713357]
+transform = Transform3D(0.25, 0, 0, 0, -1.0927847e-08, 1, 0, -0.25, -4.371139e-08, 0.4375, 0.002, 0.125)
+text = "1"
+font = ExtResource("4_0obv0")
+
+[node name="Label3D4" type="Label3D" parent="." unique_id=1530320964]
+transform = Transform3D(0.25, 0, 0, 0, -1.0927847e-08, 1, 0, -0.25, -4.371139e-08, 0.65625, 0.002, 0.125)
+text = "2"
+font = ExtResource("4_0obv0")
+
+[node name="Label3D5" type="Label3D" parent="." unique_id=2092600]
+transform = Transform3D(0.25, 0, 0, 0, -1.0927847e-08, 1, 0, -0.25, -4.371139e-08, 0.875, 0.002, 0.125)
+text = "3"
+font = ExtResource("4_0obv0")
+
+[node name="Label3D6" type="Label3D" parent="." unique_id=1123618604]
+transform = Transform3D(0.25, 0, 0, 0, -1.0927847e-08, 1, 0, -0.25, -4.371139e-08, 1.09375, 0.002, 0.125)
+text = "4"
+font = ExtResource("4_0obv0")

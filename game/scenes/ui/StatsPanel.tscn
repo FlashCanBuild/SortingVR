@@ -136,7 +136,7 @@ size_flags_horizontal = 10
 theme = SubResource("Theme_g28q7")
 theme_override_colors/font_color = Color(1, 0.5019608, 0.43529412, 1)
 theme_override_font_sizes/font_size = 48
-text = "0/3"
+text = "3/3"
 
 [node name="HSeparator2" type="HSeparator" parent="MarginContainer/Rows" unique_id=1867308632]
 layout_mode = 2

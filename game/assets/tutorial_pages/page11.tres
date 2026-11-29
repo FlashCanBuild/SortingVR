@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TutorialPage" format=3 uid="uid://dguly52xyks0y"]
+
+[ext_resource type="Texture2D" uid="uid://f7ua8woubct2" path="res://assets/images/tutorial_imgs/mistakes.png" id="1_vdgpk"]
+[ext_resource type="Script" uid="uid://dl3uuuti6485q" path="res://scripts/ui-ux/TutorialPage.gd" id="2_5ylyi"]
+
+[resource]
+script = ExtResource("2_5ylyi")
+title = "Mistakes"
+body = "One more thing - if you perform the incorrect step, it will be counted as a Mistake. 3 mistakes, and you'll have to restart the algorithm! There's no rush, so take your time!"
+image = ExtResource("1_vdgpk")
+metadata/_custom_type_script = "uid://dl3uuuti6485q"

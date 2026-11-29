@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TutorialPage" format=3 uid="uid://gmr250jprfru"]
+
+[ext_resource type="Texture2D" uid="uid://dhji6y0ijujs4" path="res://assets/images/tutorial_imgs/quarters.png" id="1_mqy7a"]
+[ext_resource type="Script" uid="uid://dl3uuuti6485q" path="res://scripts/ui-ux/TutorialPage.gd" id="2_016ww"]
+
+[resource]
+script = ExtResource("2_016ww")
+title = "The Quarters"
+body = "Here in your quarters, you'll find the Sorting Board, as well as four panels: the Pseudocode Panel, the Settings Panel, the Stats Panel, and this, the S.L.O.P. Panel. They each contain useful information!"
+image = ExtResource("1_mqy7a")
+metadata/_custom_type_script = "uid://dl3uuuti6485q"

@@ -22,6 +22,7 @@
 [ext_resource type="Script" uid="uid://dclgxu6qr26ua" path="res://scripts/ui-ux/SnapPreview.gd" id="18_yxlcp"]
 [ext_resource type="PackedScene" uid="uid://c2kibqw1ches7" path="res://assets/models/kenney_space_station_kit_glb/table-large.glb" id="20_ebg2g"]
 [ext_resource type="PackedScene" uid="uid://ckxx8x0g4dbb3" path="res://scenes/ui/FloatingPanel.tscn" id="21_yxlcp"]
+[ext_resource type="PackedScene" uid="uid://b1feg30n8mfgb" path="res://scenes/ui/TutorialPanel.tscn" id="22_aqa1v"]
 [ext_resource type="PackedScene" uid="uid://bamna0agf045k" path="res://assets/models/kenney_space_station_kit_glb/wall-corner-banner.glb" id="23_dg70y"]
 [ext_resource type="PackedScene" uid="uid://bqxd716afxdhx" path="res://scenes/ui/SettingsPanel.tscn" id="24_2ofn6"]
 [ext_resource type="PackedScene" uid="uid://bbtoqgqpk8ovp" path="res://assets/models/kenney_space_station_kit_glb/wall-pillar-banner.glb" id="25_pnhog"]
@@ -89,15 +90,16 @@ size = Vector3(8, 0.05, 8)
 radius = 50.0
 height = 100.0
 
-[node name="Main" type="Node3D" unique_id=227518903 node_paths=PackedStringArray("origin", "settings_panel", "sorting_board", "audio")]
+[node name="Main" type="Node3D" unique_id=227518903 node_paths=PackedStringArray("origin", "settings_panel", "sorting_board", "audio", "tutorial")]
 script = ExtResource("1_qmy6f")
 origin = NodePath("XROrigin3D")
 settings_panel = NodePath("Panels/Settings Panel")
 sorting_board = NodePath("SortingBoard")
 audio = NodePath("Audio")
+tutorial = NodePath("Panels/Tutorial Panel")
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=779980802]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, -1)
 
 [node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=177907345]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
@@ -205,11 +207,18 @@ snap_range = 0.5
 [node name="Panels" type="Node3D" parent="." unique_id=239004174]
 
 [node name="Pseudocode Panel" parent="Panels" unique_id=1706569191 instance=ExtResource("21_yxlcp")]
-transform = Transform3D(-0.8660253, 0, -0.49999997, 0, 1, 0, 0.49999997, 0, -0.8660253, 2.3738744, 1.75, 3.234569)
+transform = Transform3D(-0.8660253, 0, -0.49999997, 0, 1, 0, 0.49999997, 0, -0.8660253, 1.4535671, 1.53, 3.8005497)
 content_scene = ExtResource("14_mwfav")
 width = 0.6
 handle_height = 0.04
 handle_gap = 0.01
+
+[node name="Tutorial Panel" parent="Panels" unique_id=2140494856 instance=ExtResource("21_yxlcp")]
+transform = Transform3D(-0.99999994, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -0.99999994, 0, 1.75, 1.75)
+content_scene = ExtResource("22_aqa1v")
+width = 1.8
+handle_height = 0.053
+handle_gap = 0.013
 
 [node name="Settings Panel" parent="Panels" unique_id=828482420 instance=ExtResource("21_yxlcp")]
 transform = Transform3D(0, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, 0, 3.85, 1.75, 0)

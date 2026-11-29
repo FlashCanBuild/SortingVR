@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TutorialPage" format=3 uid="uid://sv1g131eh4gi"]
+
+[ext_resource type="Texture2D" uid="uid://ge0uwr8em4ga" path="res://assets/images/tutorial_imgs/controls.png" id="1_7rlmb"]
+[ext_resource type="Script" uid="uid://dl3uuuti6485q" path="res://scripts/ui-ux/TutorialPage.gd" id="2_vosv3"]
+
+[resource]
+script = ExtResource("2_vosv3")
+title = "Controls"
+image = ExtResource("1_7rlmb")
+metadata/_custom_type_script = "uid://dl3uuuti6485q"

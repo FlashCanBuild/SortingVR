@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://b1feg30n8mfgb"]
+
+[ext_resource type="Script" uid="uid://cuqlbt88s841e" path="res://scripts/ui-ux/TutorialPanel.gd" id="1_qdr2y"]
+[ext_resource type="Script" uid="uid://dl3uuuti6485q" path="res://scripts/ui-ux/TutorialPage.gd" id="2_0u0h6"]
+[ext_resource type="FontFile" uid="uid://dcex7he1qbkxm" path="res://assets/fonts/Orbitron/Orbitron-Black.ttf" id="2_j0yi6"]
+[ext_resource type="FontFile" uid="uid://befcpj02nnhag" path="res://assets/fonts/Orbitron/Orbitron-Bold.ttf" id="3_frv6b"]
+[ext_resource type="Texture2D" uid="uid://ci380173djlke" path="res://assets/images/tutorial_imgs/default_img.png" id="3_j0yi6"]
+[ext_resource type="Resource" uid="uid://sv1g131eh4gi" path="res://assets/tutorial_pages/controls.tres" id="3_xj0vp"]
+[ext_resource type="Resource" uid="uid://d2y414m5lskcx" path="res://assets/tutorial_pages/page1.tres" id="3_ybn4a"]
+[ext_resource type="Resource" uid="uid://gmr250jprfru" path="res://assets/tutorial_pages/page2.tres" id="4_xj0vp"]
+[ext_resource type="Resource" uid="uid://bkpew1cu6t15a" path="res://assets/tutorial_pages/page3.tres" id="5_qo021"]
+[ext_resource type="Resource" uid="uid://wmh7na5cywrm" path="res://assets/tutorial_pages/page4.tres" id="6_pf5ej"]
+[ext_resource type="Resource" uid="uid://bhxks7aw2rbsk" path="res://assets/tutorial_pages/page5.tres" id="7_wicpa"]
+[ext_resource type="Resource" uid="uid://dijltin2m238j" path="res://assets/tutorial_pages/page6.tres" id="8_tode6"]
+[ext_resource type="Resource" uid="uid://gsu2qo8wl5jy" path="res://assets/tutorial_pages/page7.tres" id="9_sqrhn"]
+[ext_resource type="Resource" uid="uid://754isggxnlbj" path="res://assets/tutorial_pages/page8.tres" id="10_5gfm1"]
+[ext_resource type="Resource" uid="uid://c0l500abhofnx" path="res://assets/tutorial_pages/page9.tres" id="11_a338u"]
+[ext_resource type="Resource" uid="uid://di1jjykqkbqbh" path="res://assets/tutorial_pages/page10.tres" id="12_8ilb7"]
+[ext_resource type="Resource" uid="uid://dguly52xyks0y" path="res://assets/tutorial_pages/page11.tres" id="13_unkeh"]
+[ext_resource type="Resource" uid="uid://4ft5fknkndxi" path="res://assets/tutorial_pages/page12.tres" id="14_c3xbg"]
+
+[sub_resource type="Theme" id="Theme_g28q7"]
+default_font = ExtResource("3_frv6b")
+default_font_size = 32
+
+[node name="Tutorial Panel" type="PanelContainer" unique_id=1849284944 node_paths=PackedStringArray("title_label", "body_label", "image_rect", "prev_button", "next_button", "page_label", "separator")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qdr2y")
+pages = Array[ExtResource("2_0u0h6")]([ExtResource("3_xj0vp"), ExtResource("3_ybn4a"), ExtResource("4_xj0vp"), ExtResource("5_qo021"), ExtResource("6_pf5ej"), ExtResource("7_wicpa"), ExtResource("8_tode6"), ExtResource("9_sqrhn"), ExtResource("10_5gfm1"), ExtResource("11_a338u"), ExtResource("12_8ilb7"), ExtResource("13_unkeh"), ExtResource("14_c3xbg")])
+title_label = NodePath("MarginContainer/Rows/TitleLabel")
+body_label = NodePath("MarginContainer/Rows/HBoxContainer/Label")
+image_rect = NodePath("MarginContainer/Rows/HBoxContainer/TextureRect")
+prev_button = NodePath("MarginContainer/Rows/PageRow/Previous")
+next_button = NodePath("MarginContainer/Rows/PageRow/Next")
+page_label = NodePath("MarginContainer/Rows/PageRow/PageLabel")
+separator = NodePath("MarginContainer/Rows/HBoxContainer/VSeparator")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=663432883]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="Rows" type="VBoxContainer" parent="MarginContainer" unique_id=1465652048]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/Rows" unique_id=154353567]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_j0yi6")
+theme_override_font_sizes/font_size = 80
+text = "Tutorial Title"
+horizontal_alignment = 1
+
+[node name="HSeparator4" type="HSeparator" parent="MarginContainer/Rows" unique_id=1883119545]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Rows" unique_id=1579543076]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/Rows/HBoxContainer" unique_id=677045217]
+custom_minimum_size = Vector2(500, 350)
+custom_maximum_size = Vector2(500, 350)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+texture = ExtResource("3_j0yi6")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="VSeparator" type="VSeparator" parent="MarginContainer/Rows/HBoxContainer" unique_id=38563173]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 24
+
+[node name="Label" type="RichTextLabel" parent="MarginContainer/Rows/HBoxContainer" unique_id=1435675350]
+custom_minimum_size = Vector2(550, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_g28q7")
+text = "Lorem ipsum docet"
+
+[node name="PageRow" type="HBoxContainer" parent="MarginContainer/Rows" unique_id=1026303847]
+layout_mode = 2
+size_flags_vertical = 10
+alignment = 1
+
+[node name="Previous" type="Button" parent="MarginContainer/Rows/PageRow" unique_id=159485848]
+custom_minimum_size = Vector2(100, 0)
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_fonts/font = ExtResource("2_j0yi6")
+theme_override_font_sizes/font_size = 48
+text = "<-"
+
+[node name="PageLabel" type="Label" parent="MarginContainer/Rows/PageRow" unique_id=1334608763]
+custom_minimum_size = Vector2(325, 0)
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("2_j0yi6")
+theme_override_font_sizes/font_size = 48
+text = "Page 1 / 10"
+horizontal_alignment = 1
+
+[node name="Next" type="Button" parent="MarginContainer/Rows/PageRow" unique_id=1517908131]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("2_j0yi6")
+theme_override_font_sizes/font_size = 48
+text = "->"

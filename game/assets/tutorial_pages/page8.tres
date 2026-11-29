@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TutorialPage" format=3 uid="uid://754isggxnlbj"]
+
+[ext_resource type="Texture2D" uid="uid://diyg2fssymwva" path="res://assets/images/tutorial_imgs/comparestep.png" id="1_j1i8j"]
+[ext_resource type="Script" uid="uid://dl3uuuti6485q" path="res://scripts/ui-ux/TutorialPage.gd" id="2_nahaf"]
+
+[resource]
+script = ExtResource("2_nahaf")
+title = "Compare Steps"
+body = "Compare Steps are the easiest - you read a condition and determine if it's TRUE or FALSE depending on the current situation. Then, press the corresponding TRUE or FALSE button."
+image = ExtResource("1_j1i8j")
+metadata/_custom_type_script = "uid://dl3uuuti6485q"

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c25yxb0vt53vc" path="res://addons/godot-xr-tools/objects/grab_points/grab_point_hand_left.tscn" id="3_amcgd"]
 [ext_resource type="Resource" uid="uid://dmpjtk0l8vh6v" path="res://addons/godot-xr-tools/hands/poses/pose_default_right.tres" id="4_r7uc3"]
 [ext_resource type="Resource" uid="uid://dertgu7k8alls" path="res://addons/godot-xr-tools/hands/poses/pose_default_left.tres" id="6_o6gq2"]
+[ext_resource type="FontFile" uid="uid://befcpj02nnhag" path="res://assets/fonts/Orbitron/Orbitron-Bold.ttf" id="7_o6gq2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2l3ww"]
 size = Vector3(0.156, 0.156, 0.156)
@@ -46,18 +47,22 @@ hand_pose = ExtResource("6_o6gq2")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.08, 0.1, 0)
 pixel_size = 0.004
 text = "1"
+font = ExtResource("7_o6gq2")
 
 [node name="LabelLeft" type="Label3D" parent="." index="5" unique_id=380594458]
 transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -0.08, 0.1, 0)
 pixel_size = 0.004
 text = "1"
+font = ExtResource("7_o6gq2")
 
 [node name="LabelBack" type="Label3D" parent="." index="6" unique_id=528569957]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.1, -0.08)
 pixel_size = 0.004
 text = "1"
+font = ExtResource("7_o6gq2")
 
 [node name="LabelFront" type="Label3D" parent="." index="7" unique_id=1641124727]
 transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 0, 0.1, 0.08)
 pixel_size = 0.004
 text = "1"
+font = ExtResource("7_o6gq2")

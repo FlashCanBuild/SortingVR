@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TutorialPage" format=3 uid="uid://wmh7na5cywrm"]
+
+[ext_resource type="Texture2D" uid="uid://cgu4ni3ad7jhf" path="res://assets/images/tutorial_imgs/pseudocodepanel.png" id="1_rg3pd"]
+[ext_resource type="Script" uid="uid://dl3uuuti6485q" path="res://scripts/ui-ux/TutorialPage.gd" id="2_hcc1u"]
+
+[resource]
+script = ExtResource("2_hcc1u")
+title = "Pseudocode Panel"
+body = "This is the Pseudocode Panel. It tells you what part of an algorithm you're currently on, and what to do. We'll see more about how to read this in later pages."
+image = ExtResource("1_rg3pd")
+metadata/_custom_type_script = "uid://dl3uuuti6485q"

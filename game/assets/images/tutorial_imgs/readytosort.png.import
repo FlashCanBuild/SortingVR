@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0s686o5cg2ij"
-path.s3tc="res://.godot/imported/UE4_1m x 1m.png-08f7e21d6ee06e7257d87d1e7367ebb2.s3tc.ctex"
+uid="uid://bd3u8c7e6p2bf"
+path.s3tc="res://.godot/imported/readytosort.png-8fa71c5072bc4a39fa82f4c3e832bf33.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/textures/UE4_1m x 1m.png"
-dest_files=["res://.godot/imported/UE4_1m x 1m.png-08f7e21d6ee06e7257d87d1e7367ebb2.s3tc.ctex"]
+source_file="res://assets/images/tutorial_imgs/readytosort.png"
+dest_files=["res://.godot/imported/readytosort.png-8fa71c5072bc4a39fa82f4c3e832bf33.s3tc.ctex"]
 
 [params]
 

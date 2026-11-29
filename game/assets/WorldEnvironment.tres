@@ -1,6 +1,6 @@
 [gd_resource type="Environment" format=3 uid="uid://cqlmojior21t1"]
 
-[ext_resource type="Texture2D" uid="uid://cy4sb23h3by05" path="res://assets/textures/AdobeStock_270075274.jpeg" id="1_t8m50"]
+[ext_resource type="Texture2D" uid="uid://cy4sb23h3by05" path="res://assets/images/AdobeStock_270075274.jpeg" id="1_t8m50"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_xcvtr"]
 panorama = ExtResource("1_t8m50")

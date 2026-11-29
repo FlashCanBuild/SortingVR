@@ -5,6 +5,7 @@ extends Node3D
 @export var settings_panel: FloatingPanel
 @export var sorting_board: SortingBoard
 @export var audio: SortingAudio
+@export var tutorial: FloatingPanel
 
 var _applied_offset := 0.0
 
@@ -40,6 +41,7 @@ func _connect_settings() -> void:
 	settings.height_offset_changed.connect(_on_height_offset_changed)
 	settings.auto_move_toggled.connect(_on_auto_move_toggled)
 	audio.hook_buttons(settings)
+	audio.hook_buttons(tutorial)
 
 func _on_recenter_requested() -> void:
 	XRServer.center_on_hmd(XRServer.RESET_BUT_KEEP_TILT, true)

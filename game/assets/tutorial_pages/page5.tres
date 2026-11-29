@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TutorialPage" format=3 uid="uid://bhxks7aw2rbsk"]
+
+[ext_resource type="Texture2D" uid="uid://dfabpbsaotwr5" path="res://assets/images/tutorial_imgs/settingspanel.png" id="1_b85ch"]
+[ext_resource type="Script" uid="uid://dl3uuuti6485q" path="res://scripts/ui-ux/TutorialPage.gd" id="2_lu0xn"]
+
+[resource]
+script = ExtResource("2_lu0xn")
+title = "Settings Panel"
+body = "This is the Settings Panel. If you want to turn down the peaceful music proven by our scientists to make you better at sorting, it's your place! Or if you run into VR troubles, you can configure it as well."
+image = ExtResource("1_b85ch")
+metadata/_custom_type_script = "uid://dl3uuuti6485q"

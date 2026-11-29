@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TutorialPage" format=3 uid="uid://di1jjykqkbqbh"]
+
+[ext_resource type="Texture2D" uid="uid://c7geafvxh7fiw" path="res://assets/images/tutorial_imgs/movestep.png" id="1_p4112"]
+[ext_resource type="Script" uid="uid://dl3uuuti6485q" path="res://scripts/ui-ux/TutorialPage.gd" id="2_6oefg"]
+
+[resource]
+script = ExtResource("2_6oefg")
+title = "Move Steps"
+body = "Move Steps involve swapping and moving the blocks. They're read like \"The slot at index x should now hold the block at index y\". Note that you'll often have to move a block to the TEMP slot."
+image = ExtResource("1_p4112")
+metadata/_custom_type_script = "uid://dl3uuuti6485q"

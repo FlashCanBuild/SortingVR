@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TutorialPage" format=3 uid="uid://4ft5fknkndxi"]
+
+[ext_resource type="Texture2D" uid="uid://bd3u8c7e6p2bf" path="res://assets/images/tutorial_imgs/readytosort.png" id="1_vbf7l"]
+[ext_resource type="Script" uid="uid://dl3uuuti6485q" path="res://scripts/ui-ux/TutorialPage.gd" id="2_wwkue"]
+
+[resource]
+script = ExtResource("2_wwkue")
+title = "Conclusion"
+body = "And with that, you're ready to start sorting! Grab the white handle under this panel, throw it away, and go!"
+image = ExtResource("1_vbf7l")
+metadata/_custom_type_script = "uid://dl3uuuti6485q"

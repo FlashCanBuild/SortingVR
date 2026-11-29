@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TutorialPage" format=3 uid="uid://d2y414m5lskcx"]
+
+[ext_resource type="Texture2D" uid="uid://bh1i6x5xrpuga" path="res://assets/images/tutorial_imgs/welcome_image.png" id="1_feyfc"]
+[ext_resource type="Script" uid="uid://dl3uuuti6485q" path="res://scripts/ui-ux/TutorialPage.gd" id="1_oqexa"]
+
+[resource]
+script = ExtResource("1_oqexa")
+title = "Welcome!"
+body = "Hello and welcome to the SortingVR Learner's Onboarding Program, otherwise known as S.L.O.P. Here, YOU are the algorithm - you'll swap, slide, and select your way through each sort."
+image = ExtResource("1_feyfc")
+metadata/_custom_type_script = "uid://dl3uuuti6485q"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TutorialPage" format=3 uid="uid://bkpew1cu6t15a"]
+
+[ext_resource type="Texture2D" uid="uid://d33a7vstrpg4b" path="res://assets/images/tutorial_imgs/Sorting Board.png" id="1_u0rmk"]
+[ext_resource type="Script" uid="uid://dl3uuuti6485q" path="res://scripts/ui-ux/TutorialPage.gd" id="2_ei0id"]
+
+[resource]
+script = ExtResource("2_ei0id")
+title = "Sorting Board"
+body = "This is the Sorting Board. It contains 5 blocks in random order for you to sort, according to an algorithm. It also has Index Sliders and Compare Buttons, which we'll go over later."
+image = ExtResource("1_u0rmk")
+metadata/_custom_type_script = "uid://dl3uuuti6485q"

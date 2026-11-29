@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TutorialPage" format=3 uid="uid://gsu2qo8wl5jy"]
+
+[ext_resource type="Texture2D" uid="uid://k114geguvn3p" path="res://assets/images/tutorial_imgs/bubblesortstep.png" id="1_bgq76"]
+[ext_resource type="Script" uid="uid://dl3uuuti6485q" path="res://scripts/ui-ux/TutorialPage.gd" id="2_2e38f"]
+
+[resource]
+script = ExtResource("2_2e38f")
+title = "Steps"
+body = "\"But how do I know what button to press? Or should I move a slider?\" You might be wondering this. Don't worry - our wonderful team has made it super easy! There are only *three* actions: COMPARE, SET, and MOVE."
+image = ExtResource("1_bgq76")
+metadata/_custom_type_script = "uid://dl3uuuti6485q"
