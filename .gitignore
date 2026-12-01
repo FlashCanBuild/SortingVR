@@ -21,3 +21,6 @@ mono_crash.*.json
 
 # Video  
 recordings/FinalVideo.mp4
+
+# Release ignores (>100MB)
+/releases
